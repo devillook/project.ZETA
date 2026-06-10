@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Project</title>
+    <style>
+        /* Базовые стили для черного фона и красного текста */
+        body {
+            background-color: #000000;
+            color: #ff0000;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            text-shadow: 0 0 5px #ff0000;
+        }
+
+        /* Контейнер для главного контента */
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        /* Заглушка для главной картинки-заголовка */
+        .main-header-img {
+            max-width: 100%;
+            height: auto;
+            border: 2px dashed #ff0000;
+            padding: 20px;
+            margin-bottom: 40px;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Стили для навигационных кнопок */
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: #ff0000;
+            border: 2px solid #ff0000;
+            padding: 10px 30px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px #ff0000;
+            box-shadow: 0 0 5px #ff0000;
+        }
+
+        .btn:hover {
+            background-color: #ff0000;
+            color: #000000;
+            box-shadow: 0 0 15px #ff0000;
+            text-shadow: none;
+        }
+
+        /* Секции контента (по умолчанию скрыты) */
+        .content-section {
+            display: none;
+            margin-top: 20px;
+            border-top: 1px dashed #ff0000;
+            padding-top: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Заглушка для картинки №2 в Bio */
+        .bio-img {
+            max-width: 100%;
+            height: auto;
+            border: 2px dashed #ff0000;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Анимация мигания (Blink) */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Текст с помехами и миганием */
+        .glitch-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            animation: blink 1.5s infinite;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        /* Стили для математического блока (Кнопка 2) */
+        .math-block {
+            font-size: 1.4rem;
+            text-align: left;
+            display: inline-block;
+            line-height: 2;
+        }
+
+        .cipher-title {
+            margin-top: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid #ff0000;
+            padding-bottom: 5px;
+        }
+
+        /* Простая анимация появления */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-header-img">
+            [ КАРТИНКА НОМЕР 1 — ГЛАВНЫЙ ЗАГОЛОВОК ]
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn" onclick="showSection('bio')">1) bio</button>
+            <button class="btn" onclick="showSection('age')">2) age</button>
+            <button class="btn" onclick="showSection('what')">3) what?</button>
+        </div>
+
+        <div id="bio" class="content-section">
+            <div class="bio-img">
+                [ КАРТИНКА НОМЕР 2 ]
+            </div>
+            
+            <div class="glitch-text">
+                † I don't know his exact name, his exact address, or his approximate appearance. 
+                All I know is that he's a funny guy, but he's only funny to himself. ‡§
+            </div>
+        </div>
+
+        <div id="age" class="content-section">
+            <div class="math-block">
+                U = sqrt(225) + log2(64)<br>
+                N = (4^3 - 2^3) / 4<br>
+                K = 5! - 110 + 1<br>
+                O = 3^3 - 4 * 3<br>
+                W = x, где 2x - 15 = 31
+                
+                <div class="cipher-title">Алфавитный шифр (A=1, B=2, ..., Z=26):</div>
+            </div>
+        </div>
+
+        <div id="what" class="content-section">
+            <div style="font-size: 1.5rem; font-style: italic;">
+                [ Ожидание дальнейших указаний... ]
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Функция переключения вкладок
+        function showSection(sectionId) {
+            // Скрываем все секции
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Показываем выбранную секцию
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
